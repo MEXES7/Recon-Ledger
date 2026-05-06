@@ -24,11 +24,8 @@ import { WebhookModule } from './webhook/webhook.module';
       inject: [ConfigService],
       useFactory: (cfg: ConfigService) => ({
         type: 'postgres',
-        host: cfg.get('DB_HOST', 'localhost'),
-        port: cfg.get<number>('DB_PORT', 5432),
-        username: cfg.get('DB_USERNAME', 'postgres'),
-        password: cfg.get('DB_PASSWORD', 'postgres'),
-        database: cfg.get('DB_NAME', 'payment_reconciliation'),
+        // Use the URL property here
+        url: cfg.get<string>('DB_URL'),
         entities: [RawTransaction, ReconciliationRecord, LedgerEntry, AuditLog],
         synchronize: cfg.get('NODE_ENV') !== 'production', // use migrations in prod
         logging: cfg.get('NODE_ENV') === 'development',

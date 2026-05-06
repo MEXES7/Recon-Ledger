@@ -12,7 +12,7 @@ async function bootstrap() {
 
   // ── Security & compression ───────────────────────────────────────────────
   app.use(helmet());
-  app.use(compression());
+  // app.use(compression());
   app.enableCors();
 
   // ── Global validation ────────────────────────────────────────────────────
