@@ -31,10 +31,11 @@ export class WebhookController {
 
   @Post('paystack')
   @HttpCode(HttpStatus.OK)
-  @UseGuards(WebhookGuard)
-  @WebhookProvider('paystack')
+  // @UseGuards(WebhookGuard)
+  // @WebhookProvider('paystack')
   @ApiOperation({ summary: 'Paystack webhook receiver' })
   async paystack(@Body() body: any) {
+    console.log('PAYSTACK HIT');
     return this.handleWebhook('paystack', body);
   }
 

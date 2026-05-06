@@ -40,34 +40,27 @@ export class WebhookGuard implements CanActivate {
 
   // ── Paystack ────────────────────────────────────────────────────────────
   // HMAC-SHA512 of raw body, compared to x-paystack-signature header
-  // private verifyPaystack(req: Request): boolean {
-  //   const secret = process.env.PAYSTACK_SECRET_KEY ?? '';
-  //   const signature = req.headers['x-paystack-signature'] as string;
-  //   const rawBody = (req as any).rawBody as Buffer;
-
-  //   if (!signature || !rawBody) {
-  //     throw new UnauthorizedException('Paystack: missing signature or body');
-  //   }
-
-  //   const hash = crypto
-  //     .createHmac('sha512', secret)
-  //     .update(rawBody)
-  //     .digest('hex');
-
-  //   if (hash !== signature) {
-  //     throw new UnauthorizedException('Paystack: invalid signature');
-  //   }
-
-  //   return true;
-  // }
-
   private verifyPaystack(req: Request): boolean {
-    console.log('HEADERS:', req.headers);
-    console.log('BODY:', req.body);
-    console.log('RAW:', (req as any).rawBody);
+    const secret = process.env.PAYSTACK_SECRET_KEY ?? '';
+    const signature = req.headers['x-paystack-signature'] as string;
+    const rawBody = (req as any).rawBody as Buffer;
+
+    if (!signature || !rawBody) {
+      throw new UnauthorizedException('Paystack: missing signature or body');
+    }
+
+    const hash = crypto
+      .createHmac('sha512', secret)
+      .update(rawBody)
+      .digest('hex');
+
+    if (hash !== signature) {
+      throw new UnauthorizedException('Paystack: invalid signature');
+    }
 
     return true;
   }
+
   // ── Stripe ──────────────────────────────────────────────────────────────
 
   private verifyStripe(req: Request): boolean {
