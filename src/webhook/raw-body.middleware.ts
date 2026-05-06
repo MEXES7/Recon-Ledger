@@ -9,8 +9,8 @@ export class RawBodyMiddleware implements NestMiddleware {
   use(req: Request, res: Response, next: NextFunction) {
     this.rawParser(req, res, (err) => {
       if (err) return next(err);
-      // req.body is now a Buffer
-      (req as any).rawBody = req.body;
+      (req as any).rawBody = req.body; // Buffer for signature verification
+      req.body = JSON.parse((req.body as Buffer).toString('utf-8')); // parsed for business logic
       next();
     });
   }
