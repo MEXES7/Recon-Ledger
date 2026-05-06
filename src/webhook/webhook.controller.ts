@@ -31,8 +31,8 @@ export class WebhookController {
 
   @Post('paystack')
   @HttpCode(HttpStatus.OK)
-  // @UseGuards(WebhookGuard)
-  // @WebhookProvider('paystack')
+  @UseGuards(WebhookGuard)
+  @WebhookProvider('paystack')
   @ApiOperation({ summary: 'Paystack webhook receiver' })
   async paystack(@Body() body: any) {
     console.log('PAYSTACK HIT');
@@ -67,6 +67,8 @@ export class WebhookController {
     this.logger.log(
       `Webhook received from ${provider}: ${body?.event ?? body?.type}`,
     );
+    this.logger.log('TYPE:', typeof body);
+    this.logger.log('BODY:', body);
 
     const dto = this.normalizer.normalise(provider, body);
 
